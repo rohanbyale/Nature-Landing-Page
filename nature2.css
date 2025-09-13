@@ -1,0 +1,184 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: #f5f5f5;
+}
+
+#main {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Part 1 Styles */
+#part1 {
+    flex: 1;
+    background-color: #ad0505;
+        background-image: url('https://images.pexels.com/photos/358457/pexels-photo-358457.jpeg');
+background-position: center;
+background-size: cover;
+    transform: translateX(-100%);
+    animation: slideIn 1.5s forwards 0.5s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Part 2 Styles */
+#part2 {
+    flex: 1;
+    background-image: url('https://cdn.pixabay.com/photo/2025/03/18/06/17/snowy-cabin-9477457_1280.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards 1s;
+}
+
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(1px);
+    transform: scale(1.2);
+    animation: scaleDown 1s forwards 1.5s;
+}
+
+/* Part 3 Styles */
+#part3 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    background-color: #f5f5f5;
+    opacity: 0;
+    animation: fadeIn 1s forwards 1.5s;
+}
+
+#text-div h1 {
+    font-size: 5rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: textReveal 0.8s forwards;
+}
+
+#text-div h1:nth-child(1) { animation-delay: 1.8s; }
+#text-div h1:nth-child(2) { animation-delay: 2s; }
+#text-div h1:nth-child(3) { animation-delay: 2.2s; }
+#text-div h1:nth-child(4) { animation-delay: 2.4s; }
+
+#smallimg {
+    margin-top: auto;
+    width: 200px;
+    height: 200px;
+    background-image: url('https://cdn.pixabay.com/photo/2010/12/13/10/34/christmas-2918_1280.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    transform: scale(0);
+    animation: scaleUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 2.6s;
+}
+
+#over-layin {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(2px);
+}
+
+#verticaltext {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    transform: rotate(90deg) translateX(100%);
+    transform-origin: right bottom;
+    opacity: 0;
+    animation: fadeInRight 1s forwards 3s;
+}
+
+#verticaltext h1 {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #555;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleDown {
+    from { transform: scale(1.2); }
+    to { transform: scale(1); }
+}
+
+@keyframes textReveal {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+@keyframes fadeInRight {
+    from { 
+        opacity: 0;
+        transform: rotate(90deg) translateX(150%);
+    }
+    to { 
+        opacity: 1;
+        transform: rotate(90deg) translateX(100%);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    #main {
+        flex-direction: column;
+    }
+    
+    #part1, #part2, #part3 {
+        flex: none;
+        height: 33.33vh;
+    }
+    
+    #text-div h1 {
+        font-size: 2.5rem;
+    }
+    
+    #smallimg {
+        width: 100px;
+        height: 100px;
+    }
+}
